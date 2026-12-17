@@ -1,0 +1,851 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             83 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         2
+ DBCSR| OMP: Max number of threads                                             2
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-17 19:33:57.293
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1258933
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0075_x2c_symmetry_fix/rt_f
+                                           ix2/TEST-2026-12-17_19-31-45/QS/regte
+                                           st-rel
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   fbd46404c1
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-17 14:52:37
+ CP2K| Program compiled on                                                login4
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/00
+ CP2K|                        75_x2c_symmetry_fix/build
+ CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/00
+ CP2K|                        75_x2c_symmetry_fix/runtime_fix/cp2k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/00
+ CP2K|                        75_x2c_symmetry_fix/source/data
+ CP2K| Input file name                                       Ar-x2c-kp-bands.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                            Ar_x2c_kp_bands
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    2
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             393645120     393645120     393645120     393645120
+ MEMORY| Buffers                  4668          4668          4668          4668
+ MEMORY| Cached               56999724      56999724      56999724      56999724
+ MEMORY| Slab                 10310716      10310716      10310716      10310716
+ MEMORY| SReclaimable          7794732       7794732       7794732       7794732
+ MEMORY| MemLikelyFree       448635480     448635480     448635480     448635480
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** WARNING in cell_methods.F:532 :: CELL%CANONICALIZE AUTO keeps the     ***
+ *** general input cell orientation. The cell matrix is not a lower        ***
+ *** triangle and does not conform to the program convention that A lies   ***
+ *** along the X-axis and B is in the XY plane. Set CELL%CANONICALIZE TRUE ***
+ *** to explicitly transform the cell and supported cell-dependent input   ***
+ *** to the canonical internal frame.                                      ***
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          1
+                             - Shell sets:                                     4
+                             - Shells:                                        16
+                             - Primitive Cartesian functions:                 49
+                             - Cartesian basis functions:                     30
+                             - Spherical basis functions:                     30
+
+  Maximum angular momentum of the orbital basis functions:                     1
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                               1
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-05
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         6    0
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        No outer SCF
+  X2C| Number of k-points of the decoupling                                  172
+  X2C| MPI ranks per k-point group of the decoupling                           1
+  X2C| Memory of the decoupling per MPI rank [GB]                            0.1
+  X2C| Decoupling at k-points           1 -      2 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points           3 -      4 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points           5 -      6 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points           7 -      8 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points           9 -     10 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          11 -     12 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          13 -     14 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          15 -     16 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          17 -     18 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          19 -     20 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          21 -     22 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          23 -     24 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          25 -     26 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          27 -     28 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          29 -     30 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          31 -     32 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          33 -     34 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          35 -     36 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          37 -     38 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          39 -     40 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          41 -     42 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          43 -     44 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          45 -     46 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          47 -     48 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          49 -     50 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          51 -     52 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          53 -     54 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          55 -     56 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          57 -     58 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          59 -     60 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          61 -     62 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          63 -     64 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          65 -     66 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          67 -     68 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          69 -     70 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          71 -     72 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          73 -     74 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          75 -     76 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          77 -     78 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          79 -     80 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          81 -     82 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          83 -     84 of    172   Time [s]      0.0
+  X2C| Decoupling at k-points          85 -     86 of    172   Time [s]      0.0
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         18
+ Number of occupied orbitals:                                                  9
+ Number of molecular orbitals:                                                15
+
+ Number of orbital functions:                                                 30
+ Number of independent orbital functions:                                     30
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 1
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905040       -3122.6611440293           2.0000000000
+ MO|      2         -10.8514841031        -295.2838993424           2.0000000000
+ MO|      3          -8.3899570529        -228.3023419076           2.0000000000
+ MO|      4          -8.3899570512        -228.3023418603           2.0000000000
+ MO|      5          -8.3899570503        -228.3023418356           2.0000000000
+ MO|      6          -0.7969796523         -21.6869192440           2.0000000000
+ MO|      7          -0.2763566435          -7.5200467086           2.0000000000
+ MO|      8          -0.2763565706          -7.5200447245           2.0000000000
+ MO|      9          -0.2763565702          -7.5200447139           2.0000000000
+ MO|     10           0.0464268333           1.2633383817           0.0000000000
+ MO|     11           0.5413680730          14.7313744422           0.0000000000
+ MO|     12           0.5413696649          14.7314177593           0.0000000000
+ MO|     13           0.5413696655          14.7314177754           0.0000000000
+ MO|     14           0.9277798796          25.2461744377           0.0000000000
+ MO|     15           1.4091930665          38.3460934618           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.3227834035 a.u.      8.7833830956 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 2
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440045           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994447           2.0000000000
+ MO|      3          -8.3899570708        -228.3023423925           2.0000000000
+ MO|      4          -8.3899570595        -228.3023420857           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420460           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861804           2.0000000000
+ MO|      7          -0.2859605221          -7.7813815345           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120758           2.0000000000
+ MO|      9          -0.2775239659          -7.5518111661           2.0000000000
+ MO|     10           0.1642171766           4.4685766281           0.0000000000
+ MO|     11           0.1921609214           5.2289645941           0.0000000000
+ MO|     12           0.4706686117          12.8075442633           0.0000000000
+ MO|     13           0.4706704579          12.8075945012           0.0000000000
+ MO|     14           0.9721878070          26.4545755977           0.0000000000
+ MO|     15           1.0985082203          29.8919288530           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411425 a.u.     12.0203877942 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 3
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440045           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994445           2.0000000000
+ MO|      3          -8.3899570707        -228.3023423898           2.0000000000
+ MO|      4          -8.3899570596        -228.3023420890           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420455           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861802           2.0000000000
+ MO|      7          -0.2859605221          -7.7813815350           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120769           2.0000000000
+ MO|      9          -0.2775239659          -7.5518111641           2.0000000000
+ MO|     10           0.1642171766           4.4685766287           0.0000000000
+ MO|     11           0.1921609214           5.2289645943           0.0000000000
+ MO|     12           0.4706686126          12.8075442857           0.0000000000
+ MO|     13           0.4706704572          12.8075944798           0.0000000000
+ MO|     14           0.9721878070          26.4545755981           0.0000000000
+ MO|     15           1.0985082203          29.8919288518           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411425 a.u.     12.0203877929 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 4
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440119           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570754        -228.3023425188           2.0000000000
+ MO|      4          -8.3899570598        -228.3023420931           2.0000000000
+ MO|      5          -8.3899570587        -228.3023420635           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807147           2.0000000000
+ MO|      7          -0.2852451453          -7.7619151414           2.0000000000
+ MO|      8          -0.2796219564          -7.6089003896           2.0000000000
+ MO|      9          -0.2796219048          -7.6088989871           2.0000000000
+ MO|     10           0.1886949458           5.1346506025           0.0000000000
+ MO|     11           0.2781007246           7.5675055688           0.0000000000
+ MO|     12           0.3411758125           9.2838659961           0.0000000000
+ MO|     13           0.3411763578           9.2838808352           0.0000000000
+ MO|     14           1.1110781818          30.2339748994           0.0000000000
+ MO|     15           1.1110791271          30.2340006232           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168507 a.u.     12.7435495896 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 5
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440046           2.0000000000
+ MO|      2         -10.8514841069        -295.2838994449           2.0000000000
+ MO|      3          -8.3899570707        -228.3023423911           2.0000000000
+ MO|      4          -8.3899570596        -228.3023420889           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420447           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861806           2.0000000000
+ MO|      7          -0.2859605220          -7.7813815317           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120771           2.0000000000
+ MO|      9          -0.2775239660          -7.5518111678           2.0000000000
+ MO|     10           0.1642171766           4.4685766290           0.0000000000
+ MO|     11           0.1921609214           5.2289645943           0.0000000000
+ MO|     12           0.4706686124          12.8075442802           0.0000000000
+ MO|     13           0.4706704573          12.8075944822           0.0000000000
+ MO|     14           0.9721878070          26.4545755981           0.0000000000
+ MO|     15           1.0985082203          29.8919288520           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411426 a.u.     12.0203877968 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 6
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440119           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570752        -228.3023425122           2.0000000000
+ MO|      4          -8.3899570599        -228.3023420969           2.0000000000
+ MO|      5          -8.3899570588        -228.3023420667           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807149           2.0000000000
+ MO|      7          -0.2852451452          -7.7619151384           2.0000000000
+ MO|      8          -0.2796219567          -7.6089003983           2.0000000000
+ MO|      9          -0.2796219046          -7.6088989813           2.0000000000
+ MO|     10           0.1886949458           5.1346506028           0.0000000000
+ MO|     11           0.2781007246           7.5675055690           0.0000000000
+ MO|     12           0.3411758123           9.2838659918           0.0000000000
+ MO|     13           0.3411763579           9.2838808384           0.0000000000
+ MO|     14           1.1110781817          30.2339748962           0.0000000000
+ MO|     15           1.1110791272          30.2340006259           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168505 a.u.     12.7435495841 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 7
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440122           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570752        -228.3023425135           2.0000000000
+ MO|      4          -8.3899570606        -228.3023421152           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420463           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807149           2.0000000000
+ MO|      7          -0.2852451452          -7.7619151402           2.0000000000
+ MO|      8          -0.2796219563          -7.6089003864           2.0000000000
+ MO|      9          -0.2796219050          -7.6088989918           2.0000000000
+ MO|     10           0.1886949458           5.1346506016           0.0000000000
+ MO|     11           0.2781007246           7.5675055688           0.0000000000
+ MO|     12           0.3411758129           9.2838660079           0.0000000000
+ MO|     13           0.3411763573           9.2838808220           0.0000000000
+ MO|     14           1.1110781819          30.2339749032           0.0000000000
+ MO|     15           1.1110791270          30.2340006204           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168508 a.u.     12.7435495934 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS AFTER SCF STEP 0 FOR K POINT 8
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440049           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994446           2.0000000000
+ MO|      3          -8.3899570721        -228.3023424298           2.0000000000
+ MO|      4          -8.3899570584        -228.3023420572           2.0000000000
+ MO|      5          -8.3899570577        -228.3023420378           2.0000000000
+ MO|      6          -0.7963243174         -21.6690866756           2.0000000000
+ MO|      7          -0.2859603944          -7.7813780604           2.0000000000
+ MO|      8          -0.2775239189          -7.5518098867           2.0000000000
+ MO|      9          -0.2775239184          -7.5518098735           2.0000000000
+ MO|     10           0.1642214057           4.4686917069           0.0000000000
+ MO|     11           0.1921576845           5.2288765146           0.0000000000
+ MO|     12           0.4706728851          12.8076605483           0.0000000000
+ MO|     13           0.4706728857          12.8076605641           0.0000000000
+ MO|     14           0.9721846687          26.4544901993           0.0000000000
+ MO|     15           1.0985094458          29.8919621996           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417453241 a.u.     12.0205015804 eV
+
+     1 P_Mix/Diag. 0.40E+00    0.0     2.23145722      -528.9608431174 -5.29E+02
+
+  Leaving inner SCF loop after reaching     1 steps.
+
+
+  Electronic density on regular grids:         -8.7891398415        9.2108601585
+  Core density on regular grids:               18.0000000000       -0.0000000000
+  Hard and soft densities (Lebedev):          -18.0000197609       -8.7891889814
+  Total Rho_soft + Rho1_hard - Rho1_soft      -17.9999706209
+  Total charge density (r-space):               0.0000293791
+  Total Rho_soft + Rho0_soft (g-space):         0.0000275437
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -228.49678133684131
+  Core Hamiltonian energy:                                   -307.02211949445388
+  Hartree energy:                                              38.91680886242844
+  Exchange-correlation energy:                                 -4.25152795150013
+
+  GAPW| Exc from hard and soft atomic rho1:                   -26.37220455851108
+  GAPW| local Eh = 1 center integrals:                         -1.73501863856962
+
+  Total energy:                                              -528.96084311744767
+
+ *** WARNING in qs_scf.F:1042 :: SCF run NOT converged ***
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 1
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905040       -3122.6611440293           2.0000000000
+ MO|      2         -10.8514841031        -295.2838993424           2.0000000000
+ MO|      3          -8.3899570529        -228.3023419076           2.0000000000
+ MO|      4          -8.3899570512        -228.3023418603           2.0000000000
+ MO|      5          -8.3899570503        -228.3023418356           2.0000000000
+ MO|      6          -0.7969796523         -21.6869192440           2.0000000000
+ MO|      7          -0.2763566435          -7.5200467086           2.0000000000
+ MO|      8          -0.2763565706          -7.5200447245           2.0000000000
+ MO|      9          -0.2763565702          -7.5200447139           2.0000000000
+ MO|     10           0.0464268333           1.2633383817           0.0000000000
+ MO|     11           0.5413680730          14.7313744422           0.0000000000
+ MO|     12           0.5413696649          14.7314177593           0.0000000000
+ MO|     13           0.5413696655          14.7314177754           0.0000000000
+ MO|     14           0.9277798796          25.2461744377           0.0000000000
+ MO|     15           1.4091930665          38.3460934618           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.3227834035 a.u.      8.7833830956 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 2
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440045           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994447           2.0000000000
+ MO|      3          -8.3899570708        -228.3023423925           2.0000000000
+ MO|      4          -8.3899570595        -228.3023420857           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420460           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861804           2.0000000000
+ MO|      7          -0.2859605221          -7.7813815345           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120758           2.0000000000
+ MO|      9          -0.2775239659          -7.5518111661           2.0000000000
+ MO|     10           0.1642171766           4.4685766281           0.0000000000
+ MO|     11           0.1921609214           5.2289645941           0.0000000000
+ MO|     12           0.4706686117          12.8075442633           0.0000000000
+ MO|     13           0.4706704579          12.8075945012           0.0000000000
+ MO|     14           0.9721878070          26.4545755977           0.0000000000
+ MO|     15           1.0985082203          29.8919288530           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411425 a.u.     12.0203877942 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 3
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440045           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994445           2.0000000000
+ MO|      3          -8.3899570707        -228.3023423898           2.0000000000
+ MO|      4          -8.3899570596        -228.3023420890           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420455           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861802           2.0000000000
+ MO|      7          -0.2859605221          -7.7813815350           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120769           2.0000000000
+ MO|      9          -0.2775239659          -7.5518111641           2.0000000000
+ MO|     10           0.1642171766           4.4685766287           0.0000000000
+ MO|     11           0.1921609214           5.2289645943           0.0000000000
+ MO|     12           0.4706686126          12.8075442857           0.0000000000
+ MO|     13           0.4706704572          12.8075944798           0.0000000000
+ MO|     14           0.9721878070          26.4545755981           0.0000000000
+ MO|     15           1.0985082203          29.8919288518           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411425 a.u.     12.0203877929 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 4
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440119           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570754        -228.3023425188           2.0000000000
+ MO|      4          -8.3899570598        -228.3023420931           2.0000000000
+ MO|      5          -8.3899570587        -228.3023420635           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807147           2.0000000000
+ MO|      7          -0.2852451453          -7.7619151414           2.0000000000
+ MO|      8          -0.2796219564          -7.6089003896           2.0000000000
+ MO|      9          -0.2796219048          -7.6088989871           2.0000000000
+ MO|     10           0.1886949458           5.1346506025           0.0000000000
+ MO|     11           0.2781007246           7.5675055688           0.0000000000
+ MO|     12           0.3411758125           9.2838659961           0.0000000000
+ MO|     13           0.3411763578           9.2838808352           0.0000000000
+ MO|     14           1.1110781818          30.2339748994           0.0000000000
+ MO|     15           1.1110791271          30.2340006232           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168507 a.u.     12.7435495896 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 5
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440046           2.0000000000
+ MO|      2         -10.8514841069        -295.2838994449           2.0000000000
+ MO|      3          -8.3899570707        -228.3023423911           2.0000000000
+ MO|      4          -8.3899570596        -228.3023420889           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420447           2.0000000000
+ MO|      6          -0.7963242992         -21.6690861806           2.0000000000
+ MO|      7          -0.2859605220          -7.7813815317           2.0000000000
+ MO|      8          -0.2775239994          -7.5518120771           2.0000000000
+ MO|      9          -0.2775239660          -7.5518111678           2.0000000000
+ MO|     10           0.1642171766           4.4685766290           0.0000000000
+ MO|     11           0.1921609214           5.2289645943           0.0000000000
+ MO|     12           0.4706686124          12.8075442802           0.0000000000
+ MO|     13           0.4706704573          12.8075944822           0.0000000000
+ MO|     14           0.9721878070          26.4545755981           0.0000000000
+ MO|     15           1.0985082203          29.8919288520           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417411426 a.u.     12.0203877968 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 6
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440119           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570752        -228.3023425122           2.0000000000
+ MO|      4          -8.3899570599        -228.3023420969           2.0000000000
+ MO|      5          -8.3899570588        -228.3023420667           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807149           2.0000000000
+ MO|      7          -0.2852451452          -7.7619151384           2.0000000000
+ MO|      8          -0.2796219567          -7.6089003983           2.0000000000
+ MO|      9          -0.2796219046          -7.6088989813           2.0000000000
+ MO|     10           0.1886949458           5.1346506028           0.0000000000
+ MO|     11           0.2781007246           7.5675055690           0.0000000000
+ MO|     12           0.3411758123           9.2838659918           0.0000000000
+ MO|     13           0.3411763579           9.2838808384           0.0000000000
+ MO|     14           1.1110781817          30.2339748962           0.0000000000
+ MO|     15           1.1110791272          30.2340006259           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168505 a.u.     12.7435495841 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 7
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905034       -3122.6611440122           2.0000000000
+ MO|      2         -10.8514841094        -295.2838995131           2.0000000000
+ MO|      3          -8.3899570752        -228.3023425135           2.0000000000
+ MO|      4          -8.3899570606        -228.3023421152           2.0000000000
+ MO|      5          -8.3899570580        -228.3023420463           2.0000000000
+ MO|      6          -0.7961109523         -21.6632807149           2.0000000000
+ MO|      7          -0.2852451452          -7.7619151402           2.0000000000
+ MO|      8          -0.2796219563          -7.6089003864           2.0000000000
+ MO|      9          -0.2796219050          -7.6088989918           2.0000000000
+ MO|     10           0.1886949458           5.1346506016           0.0000000000
+ MO|     11           0.2781007246           7.5675055688           0.0000000000
+ MO|     12           0.3411758129           9.2838660079           0.0000000000
+ MO|     13           0.3411763573           9.2838808220           0.0000000000
+ MO|     14           1.1110781819          30.2339749032           0.0000000000
+ MO|     15           1.1110791270          30.2340006204           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4683168508 a.u.     12.7435495934 eV
+
+
+ MO| EIGENVALUES AND OCCUPATION NUMBERS FOR K POINT 8
+ MO|
+ MO|  Index      Eigenvalue [a.u.]        Eigenvalue [eV]             Occupation
+ MO|      1        -114.7556905031       -3122.6611440049           2.0000000000
+ MO|      2         -10.8514841068        -295.2838994446           2.0000000000
+ MO|      3          -8.3899570721        -228.3023424298           2.0000000000
+ MO|      4          -8.3899570584        -228.3023420572           2.0000000000
+ MO|      5          -8.3899570577        -228.3023420378           2.0000000000
+ MO|      6          -0.7963243174         -21.6690866756           2.0000000000
+ MO|      7          -0.2859603944          -7.7813780604           2.0000000000
+ MO|      8          -0.2775239189          -7.5518098867           2.0000000000
+ MO|      9          -0.2775239184          -7.5518098735           2.0000000000
+ MO|     10           0.1642214057           4.4686917069           0.0000000000
+ MO|     11           0.1921576845           5.2288765146           0.0000000000
+ MO|     12           0.4706728851          12.8076605483           0.0000000000
+ MO|     13           0.4706728857          12.8076605641           0.0000000000
+ MO|     14           0.9721846687          26.4544901993           0.0000000000
+ MO|     15           1.0985094458          29.8919621996           0.0000000000
+ MO| Sum:                                                          18.0000000000
+ MO| E(Fermi):       -0.1503459025 a.u.     -4.0911200633 eV
+ MO| Band gap:        0.4417453241 a.u.     12.0205015804 eV
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -528.960843117447666
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 1     collocate general  CPU                                   3392      33.14%
+ 0     collocate general  CPU                                   1730      16.90%
+ 2     collocate general  CPU                                   1701      16.62%
+ 1     integrate general  CPU                                   1696      16.57%
+ 0     integrate general  CPU                                    865       8.45%
+ 2     integrate general  CPU                                    851       8.31%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                            186     0.000     0.000     0.016     0.017
+ 3d_local                           124     0.000     0.000     0.010     0.010
+ 3d_l_bw_o_7_7_7                      8     0.007     0.007     0.007     0.007
+ 2d_local                            23     0.000     0.000     0.003     0.004
+ 3d_l_fw_o_7_7_7                    116     0.003     0.003     0.003     0.003
+ 2d_l_bw_o_45_45_23                   7     0.001     0.002     0.001     0.002
+ 1d_local                            23     0.000     0.000     0.001     0.002
+ register_2d_local                    8     0.000     0.000     0.001     0.002
+ 2d_l_fw_o_45_45_23                   7     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_45_1013                    7     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_45_1013                    7     0.000     0.001     0.000     0.001
+ register_2d_l_fw_o_45_45_23          1     0.000     0.001     0.000     0.001
+ register_2d_l_bw_o_45_45_23          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_25_25_13          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_9_9_5             1     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_15_8           1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_25_25_13                   1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_9_9_5             1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_25_25_13          1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_25_25_13                   2     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_8           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_45_1013           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_45_1013           1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_25_313                     2     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_25_313                     1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_15_113                     2     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_9_41                       2     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_15_113                     1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_15_15_8                    2     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_9_9_5                      1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_9_41                       1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_25_313            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_113            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_9_41              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_25_313            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_9_41              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_113            1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_15_15_8                    1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_9_9_5                      2     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  7           2           2
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 755
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group               10
+ MP_Bcast               43                 286394.
+ MP_Allreduce          330                   2782.
+ MP_Gather               1                 313200.
+ MP_Sync                 4
+ MP_Alltoall           245                1200803.
+ MP_SendRecv            11                 119589.
+ MP_ISendRecv            5                 165568.
+ MP_Wait                 7
+ MP_comm_split           4
+ MP_ISend                1                  74820.
+ MP_IRecv                1                2573808.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ M. Krack, M. Parrinello.
+ Phys. Chem. Chem. Phys. 2, 2105-2112 (2000).
+ All-electron ab-initio molecular dynamics.
+ https://doi.org/10.1039/b001167n
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Theor. Chem. Acc. 103, 124-140 (1999).
+ The Gaussian and augmented-plane-wave density functional method for ab initio 
+ molecular dynamics simulations.
+ https://doi.org/10.1007/s002140050523
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003    0.642    0.642
+ qs_energies                          1  2.0    0.000    0.000    0.595    0.595
+ qs_energies_init_hamiltonians        1  3.0    0.000    0.000    0.504    0.504
+ build_core_hamiltonian_matrix        1  4.0    0.000    0.000    0.491    0.496
+ add_x2c_correction_to_kinetic_       1  5.0    0.004    0.006    0.485    0.486
+ x2c_correction_kpoints               1  6.0    0.000    0.000    0.323    0.327
+ x2c_correction_kpoints_one_thr       1  7.0    0.045    0.045    0.234    0.238
+ diag_complex                       172  8.0    0.188    0.192    0.188    0.192
+ primitive_matrices_real_space        1  6.0    0.085    0.085    0.148    0.148
+ rskp_transform_prepare               1  7.0    0.007    0.007    0.071    0.075
+ scf_env_do_scf                       1  3.0    0.000    0.000    0.064    0.064
+ scf_env_do_scf_inner_loop            1  4.0    0.000    0.000    0.064    0.064
+ overlap3                         12972  7.0    0.048    0.049    0.048    0.049
+ qs_ks_update_qs_env                  1  5.0    0.000    0.000    0.041    0.041
+ rebuild_ks_matrix                    1  6.0    0.000    0.000    0.040    0.040
+ qs_ks_build_kohn_sham_matrix         1  7.0    0.000    0.000    0.040    0.040
+ qs_rho_update_rho_low                2  5.0    0.000    0.000    0.038    0.039
+ calculate_rho_elec                   2  6.0    0.000    0.000    0.037    0.038
+ mp_alltoall_z11v                   210  9.1    0.034    0.034    0.034    0.034
+ qs_init_subsys                       1  2.0    0.001    0.001    0.030    0.030
+ qs_env_setup                         1  3.0    0.000    0.000    0.028    0.028
+ qs_env_rebuild_pw_env                2  3.5    0.000    0.000    0.028    0.028
+ pw_env_rebuild                       1  5.0    0.000    0.000    0.027    0.028
+ init_scf_run                         1  3.0    0.000    0.000    0.026    0.026
+ scf_env_initial_rho_setup            1  4.0    0.000    0.000    0.026    0.026
+ compute_max_radius                   1  6.0    0.022    0.022    0.022    0.022
+ fft_wrap_pw1pw2                     23  9.5    0.000    0.000    0.020    0.020
+ grid_collocate_task_list             2  7.0    0.019    0.020    0.019    0.020
+ sum_up_and_integrate                 1  8.0    0.000    0.000    0.019    0.019
+ integrate_v_rspace                   1  9.0    0.000    0.000    0.019    0.019
+ fft_wrap_pw1pw2_130                 14 10.9    0.000    0.000    0.018    0.018
+ fft3d_ps                            23 11.5    0.007    0.007    0.018    0.018
+ kpoint_density_transform             2  7.0    0.000    0.000    0.018    0.018
+ cell_to_k_grid_fft                   8  8.0    0.017    0.017    0.017    0.017
+ qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.012    0.017
+ qs_create_task_list                  1  5.0    0.000    0.000    0.012    0.017
+ generate_qs_task_list                1  6.0    0.001    0.002    0.012    0.017
+ distribute_tasks                     1  7.0    0.000    0.000    0.011    0.016
+ density_rs2pw                        2  7.0    0.000    0.000    0.014    0.015
+ kpoint_density_transform_regul       1  8.0    0.000    0.000    0.014    0.015
+ rskp_capture                         6  8.0    0.004    0.005    0.014    0.014
+ mp_sum_iv                           29  6.3    0.007    0.013    0.007    0.013
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 2
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-17 19:34:04.868
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1258933
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0075_x2c_symmetry_fix/rt_f
+                                           ix2/TEST-2026-12-17_19-31-45/QS/regte
+                                           st-rel
