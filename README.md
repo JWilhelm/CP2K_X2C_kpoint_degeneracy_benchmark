@@ -58,7 +58,7 @@ precision of the eigenvalues: 10 significant digits, that is 1e-7 Ha = 0.0027 me
 
 ## Regtest
 
-`regtest/Ar-x2c-kp-degeneracy.inp` (fcc Ar, `2x2x2`, `EPS_DEFAULT 1e-6`, all-electron basis with nearly equal
+`regtest/Ar-x2c-degenerate.inp` (fcc Ar, `2x2x2`, `EPS_DEFAULT 1e-6`, all-electron basis with nearly equal
 exponents) checks that bands 11 and 13 at Γ are equal. The current CP2K master gives -3.29, -3.29 and +3.72 eV for bands
 11-13. With the fix all three are 14.998980 eV. Both outputs are in `regtest/`.
 
